@@ -173,6 +173,15 @@ body.light .mc-right{
   filter:blur(3px);
 }
 .pcard:hover::before{opacity:1}
+.pcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.25,.46,.45,.94),filter .4s,opacity .4s;filter:brightness(.85) saturate(.9);opacity:0;z-index:1;pointer-events:none}
+.pcard.ok video{opacity:1}
+.pcard:hover video{transform:scale(1.08);filter:brightness(1.08) saturate(1.2)}
+.pcard .lb2{top:.65rem;right:.65rem;font-size:.6rem;padding:.2rem .5rem;border-radius:4px;pointer-events:none;transition:opacity .25s}
+.pcard:hover .lb2{opacity:0}
+.pcard-tag.live-tag{display:inline-flex;align-items:center;gap:.3rem;color:var(--ac);border:1px solid rgba(214,210,203,.45);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#plbVideo{max-height:80vh;max-width:min(92vw,420px);object-fit:contain;border-radius:18px;border:1px solid var(--br);display:none;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#plbVideo.on{display:block}
+#plbImg.hi{display:none}
 </style>
 
 <link rel="preconnect" href="https://zoryxa.com">
@@ -192,9 +201,9 @@ body.light .mc-right{
 </header>
 <main> <section class="hero"> <h1>Curated <span>Dark Wallpapers</span><br>for Every Screen</h1> <p>4K &amp; HD — handpicked, always free. ⭐ Premium picks available.</p> </section> <div class="controls"> <div class="sw"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> <input type="search" id="si" placeholder="Search wallpapers…" autocomplete="off" inputmode="search" aria-label="Search wallpapers"> </div> <div class="fr" role="group" aria-label="Filter by category"> <button class="fb on" data-c="all">All</button> <button class="fb" data-c="CAR">Cars</button> <button class="fb" data-c="abstract">Abstract</button> <button class="fb" data-c="nature">Nature</button> <button class="fb" data-c="city">City</button> <button class="fb" data-c="minimal">Minimal</button> <button class="fb" data-c="Live">Live</button> <button class="fb" data-c="blueprint">Mechanical Canvas</button> <select class="ss" id="so" aria-label="Sort wallpapers"> <option value="new">Newest</option> <option value="popular">Popular</option> <option value="res">Highest Res</option> </select> </div> </div> <div class="gw"> <p class="rm" id="rm" aria-live="polite"></p> <div class="gg" id="gg" role="list"></div> <div class="es" id="es" aria-live="polite"><h3>No Wallpapers Found</h3><p>Try adjusting filters.</p></div> </div> <nav class="pg" id="pg" aria-label="Pagination"></nav>
 </main> <!-- Phone Wallpaper Section -->
-<section class="phone-section" aria-label="Phone wallpapers"> <div class="phone-section-divider"><span>📱 Phone Wallpapers</span></div> <div class="phone-section-header"> <div class="phone-section-title"> <h2>Phone <span>Wallpapers</span></h2> <span class="phone-section-badge">📱 9:16 Portrait</span> </div> <div class="phone-filters" role="group" aria-label="Filter phone wallpapers"> <button class="pfb on" data-pc="all">All</button> <button class="pfb" data-pc="amoled">AMOLED</button> <button class="pfb" data-pc="abstract">Abstract</button> <button class="pfb" data-pc="minimal">Minimal</button> <button class="pfb" data-pc="city">City</button> <button class="pfb" data-pc="cars">🚗 Cars</button> <button class="pfb" data-pc="darkfantasy">🗡️ Dark Fantasy</button> <button class="pfb" data-pc="architecture">🏛️ Architecture</button> <button class="pfb" data-pc="anime">⛩️ Anime</button> <button class="pfb" data-pc="space">🌌 Space</button> <button class="pfb" data-pc="divine">✨ Divine</button> </div> </div> <div class="phone-grid" id="phoneGrid" role="list"></div> <div class="phone-empty" id="phoneEmpty"> <h3>No Phone Wallpapers Found</h3> <p>Try a different filter.</p> </div>
+<section class="phone-section" aria-label="Phone wallpapers"> <div class="phone-section-divider"><span>📱 Phone Wallpapers</span></div> <div class="phone-section-header"> <div class="phone-section-title"> <h2>Phone <span>Wallpapers</span></h2> <span class="phone-section-badge">📱 9:16 Portrait</span> </div> <div class="phone-filters" role="group" aria-label="Filter phone wallpapers"> <button class="pfb on" data-pc="all">All</button> <button class="pfb" data-pc="amoled">AMOLED</button> <button class="pfb" data-pc="abstract">Abstract</button> <button class="pfb" data-pc="minimal">Minimal</button> <button class="pfb" data-pc="city">City</button> <button class="pfb" data-pc="cars">🚗 Cars</button> <button class="pfb" data-pc="darkfantasy">🗡️ Dark Fantasy</button> <button class="pfb" data-pc="architecture">🏛️ Architecture</button> <button class="pfb" data-pc="anime">⛩️ Anime</button> <button class="pfb" data-pc="space">🌌 Space</button> <button class="pfb" data-pc="divine">✨ Divine</button> <button class="pfb" data-pc="live">&#x25B6;&#xFE0F; Live</button> </div> </div> <div class="phone-grid" id="phoneGrid" role="list"></div> <div class="phone-empty" id="phoneEmpty"> <h3>No Phone Wallpapers Found</h3> <p>Try a different filter.</p> </div>
 </section> <!-- Phone Lightbox -->
-<div class="lx" id="plx" role="dialog" aria-modal="true" aria-label="Phone wallpaper preview"> <div class="li" style="align-items:center"> <button class="lc" id="plc" aria-label="Close preview">&#x2715;</button> <img id="plbImg" src="" alt="" decoding="async" style="max-height:80vh;max-width:min(92vw,420px);object-fit:contain;border-radius:18px;border:1px solid var(--br)"> <div class="lbar"> <div><div class="ltit" id="plbT"></div><div class="lres" id="plbR"></div></div> <button class="bd" id="plbD">&#x2193; Download</button> </div> </div>
+<div class="lx" id="plx" role="dialog" aria-modal="true" aria-label="Phone wallpaper preview"> <div class="li" style="align-items:center"> <button class="lc" id="plc" aria-label="Close preview">&#x2715;</button> <img id="plbImg" src="" alt="" decoding="async" style="max-height:80vh;max-width:min(92vw,420px);object-fit:contain;border-radius:18px;border:1px solid var(--br)"> <video id="plbVideo" muted loop playsinline autoplay preload="none"></video> <div class="lbar"> <div><div class="ltit" id="plbT"></div><div class="lres" id="plbR"></div></div> <button class="bd" id="plbD">&#x2193; Download</button> </div> </div>
 </div> <!-- Lightbox -->
 <div class="lx" id="lx" role="dialog" aria-modal="true" aria-label="Wallpaper preview"> <div class="li"> <button class="lc" id="lc" aria-label="Close preview">&#x2715;</button> <div class="lb-spinner" id="lbSpinner" role="status" aria-label="Loading"></div> <img id="lbImg" src="" alt="" decoding="async"> <video id="lbVideo" muted loop playsinline controls preload="none"></video> <div class="sdn">Live preview paused to save data. Click <strong>Download</strong> for full video.</div> <div class="lbar"> <div><div class="ltit" id="lbT"></div><div class="lres" id="lbR"></div></div> <button class="bd" id="lbD">&#x2193; Download High-Res</button> </div> </div>
 </div> <!-- Payment Modal -->
@@ -378,7 +387,7 @@ else{LB_VID.classList.remove('on');LB_VID.pause();LB_VID.src='';LB_IMG.classList
 function closeLB(){LX.classList.remove('on');LB_VID.pause();LB_VID.src='';LB_VID.load();LB_VID.classList.remove('on');LB_IMG.classList.remove('hi','loading-fr');LB_IMG.src='';LB_SP.classList.remove('on');}
 document.getElementById('lc').onclick=closeLB;
 LX.onclick=e=>{if(e.target===LX)closeLB();};
-document.onkeydown=e=>{if(e.key==='Escape'){closeLB();closePayModal();}};
+document.onkeydown=e=>{if(e.key==='Escape'){closeLB();closePhoneLB();closePayModal();}};
 let pmCurrentId=null,pmCurrentW=null;
 function showStep(n){
 [S1,S2,PROC,SUC].forEach(el=>{el.style.display='none';el.classList.remove('active');});
@@ -579,6 +588,7 @@ const PW = [
 { id:'pw14', title:'Dark Garage',        category:'cars',         thumb:'DARKGARAGE.png', fullres:'DARKGARAGE.png', res:'2160×3840' },
 { id:'pw28', title:'Mazda 787B',         category:'cars',         thumb:'787b.png', fullres:'787b.png', res:'2160×3840' },
 { id:'pw29', title:'Ferrari F40',        category:'cars',         thumb:'f401.png', fullres:'f401.png', res:'2160×3840' },
+{ id:'pw30', title:'Pagani',             category:'cars',         thumb:'Untitled design.jpg', fullres:'Untitled design.jpg', res:'2160×3840' },
 { id:'pw15', title:'Shadow Realm',       category:'darkfantasy',  thumb:'fantacy.jpg', fullres:'fantacy.jpg', res:'2160×3840' },
 { id:'pw16', title:'Dragon Fog',         category:'darkfantasy',  thumb:'dragonfog.jpg', fullres:'dragonfog.jpg', res:'1440×3200' },
 { id:'pw17', title:'Dark Castle',        category:'darkfantasy',  thumb:'dark castle.jpg', fullres:'dark castle.jpg', res:'2160×3840' },
@@ -591,21 +601,28 @@ const PW = [
 { id:'pw24', title:'Black Hole',        category:'space',        thumb:'blackhole.jpg', fullres:'blackhole.jpg', res:'2160×3840' },
 { id:'pw25', title:'Milky Way Arc',      category:'space',        thumb:'milkyway.jpg', fullres:'milkyway.jpg', res:'1440×3200' },
 { id:'pw26', title:'B2',      category:'space',        thumb:'B2.png', fullres:'B2.png', res:'2160×3840' },
+{ id:'pw31', title:'Black Hole',         category:'space', live:true, thumb:'vidbh.mp4', fullres:'vidbh.mp4', res:'2160×3840' },
 ];
 let pfCat='all';
 function renderPhoneGrid(){
 const grid=document.getElementById('phoneGrid');
 const empty=document.getElementById('phoneEmpty');
-const filtered=pfCat==='all'?PW:PW.filter(p=>p.category===pfCat);
+const filtered=pfCat==='all'?PW:pfCat==='live'?PW.filter(p=>p.live||p.category==='live'):PW.filter(p=>p.category===pfCat);
 if(!filtered.length){grid.innerHTML='';empty.classList.add('on');return;}
 empty.classList.remove('on');
-grid.innerHTML=filtered.map(p=>`
+grid.innerHTML=filtered.map(p=>{
+const isL=!!p.live;
+const media=isL
+  ?`<video src="${p.thumb}" ${window.SD?'':'autoplay'} muted loop playsinline preload="${window.SD?'metadata':'auto'}" onloadeddata="this.closest('.pcard').classList.add('ok')"></video><div class="lb2"><span class="ld"></span>LIVE</div>`
+  :`<img src="${p.thumb}" alt="${p.title}" loading="lazy" decoding="async" onload="this.closest('.pcard').classList.add('ok')">`;
+const tag=isL?'<span class="pcard-tag live-tag"><span class="ld"></span>LIVE</span>':`<span class="pcard-tag">${p.category}</span>`;
+return `
 <div class="pcard" role="listitem" data-pid="${p.id}" tabindex="0" aria-label="${p.title}">
 <div class="pcard-shimmer"></div>
-<img src="${p.thumb}" alt="${p.title}" loading="lazy" decoding="async" onload="this.closest('.pcard').classList.add('ok')">
+${media}
 <div class="pcard-top">
 <span class="pcard-res">${p.res}</span>
-<span class="pcard-tag">${p.category}</span>
+${tag}
 </div>
 <div class="pcard-overlay">
 <div class="pcard-name">${p.title}</div>
@@ -613,7 +630,7 @@ grid.innerHTML=filtered.map(p=>`
 <button class="pcard-dl" onclick="event.stopPropagation();dlW('${p.fullres}','${p.title}',this)">&#x2193; Download</button>
 </div>
 </div>
-</div>`).join('');
+</div>`;}).join('');
 }
 document.querySelectorAll('.pfb').forEach(b=>{
 b.onclick=()=>{
@@ -627,22 +644,48 @@ function openPhoneLB(pid){
 const p=PW.find(x=>x.id===pid);if(!p)return;
 const plx=document.getElementById('plx');
 const img=document.getElementById('plbImg');
+const vid=document.getElementById('plbVideo');
+const isL=!!p.live;
 document.getElementById('plbT').textContent=p.title;
-document.getElementById('plbR').textContent=p.res+' · Phone Wallpaper';
+document.getElementById('plbR').textContent=p.res+(isL?' · Live Phone Wallpaper':' · Phone Wallpaper');
 document.getElementById('plbD').onclick=()=>dlW(p.fullres,p.title,document.getElementById('plbD'));
-img.src='';
 plx.classList.add('on');
 document.body.style.overflow='hidden';
+if(isL){
+img.classList.add('hi');
+img.src='';
+vid.classList.add('on');
+vid.src=p.fullres;
+vid.load();
+vid.play().catch(()=>{});
+}else{
+vid.pause();
+vid.removeAttribute('src');
+vid.load();
+vid.classList.remove('on');
+img.classList.remove('hi');
+img.src='';
 img.onload=()=>img.style.opacity=1;
 img.style.opacity=0;
 img.style.transition='opacity .4s';
 img.src=p.fullres;
 }
-document.getElementById('plc').onclick=()=>{
-document.getElementById('plx').classList.remove('on');
+}
+function closePhoneLB(){
+const plx=document.getElementById('plx');
+const img=document.getElementById('plbImg');
+const vid=document.getElementById('plbVideo');
+plx.classList.remove('on');
 document.body.style.overflow='';
-};
-document.getElementById('plx').onclick=e=>{if(e.target===document.getElementById('plx')){document.getElementById('plx').classList.remove('on');document.body.style.overflow='';}};
+vid.pause();
+vid.removeAttribute('src');
+vid.load();
+vid.classList.remove('on');
+img.classList.remove('hi');
+img.src='';
+}
+document.getElementById('plc').onclick=closePhoneLB;
+document.getElementById('plx').onclick=e=>{if(e.target===document.getElementById('plx'))closePhoneLB();};
 document.getElementById('phoneGrid').addEventListener('click',e=>{
 const card=e.target.closest('.pcard');
 if(card&&!e.target.classList.contains('pcard-dl'))openPhoneLB(card.dataset.pid);
